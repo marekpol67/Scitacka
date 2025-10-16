@@ -7,6 +7,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization;
+using System.Windows.Forms.DataVisualization.Charting;
+using System.Windows.Forms.DataVisualization.Charting.Utilities;
+
 
 namespace Scitacka
 {
@@ -239,31 +243,48 @@ private void PlotQuadratic()
     {
         double a = Convert.ToDouble(textBox1A.Text);
         double b = Convert.ToDouble(textBox2B.Text);
-        double c = 0; // Default to 0 if no textBox3Vystup or empty
-        if (textBox3Vystup != null && !string.IsNullOrEmpty(textBox3Vystup.Text))
-        {
-            c = Convert.ToDouble(textBox3Vystup.Text);
-        }
+        double c = 0; // Default to 0 (no constant term, as per your text box setup)
 
         // Clear previous series
         chart1.Series.Clear();
 
-        // Create a new series
-        Series series = new Series("Quadratic");
-        series.ChartType = SeriesChartType.Line;
-        series.BorderWidth = 2;
+        // Create and configure the main quadratic series
+        Series quadraticSeries = new Series("Quadratic");
+        quadraticSeries.ChartType = SeriesChartType.Line;
+        quadraticSeries.BorderWidth = 3;
+        quadraticSeries.Color = Color.Blue; // Custom color
+        quadraticSeries.MarkerStyle = MarkerStyle.Circle; // Add markers
 
-        // Generate points (e.g., x from -10 to 10, smaller step for smoother curve)
+        // Generate points for quadratic (e.g., x from -10 to 10)
         for (double x = -10; x <= 10; x += 0.1)
         {
             double y = a * x * x + b * x + c;
-            series.Points.AddXY(x, y);
+            quadraticSeries.Points.AddXY(x, y);
         }
 
-        // Add series to chart and refresh
-        chart1.Series.Add(series);
+        // Add a second series for comparison (e.g., a linear function y = b*x + c)
+        Series linearSeries = new Series("Linear");
+        linearSeries.ChartType = SeriesChartType.Line;
+        linearSeries.BorderWidth = 2;
+        linearSeries.Color = Color.Red; // Different color
+        linearSeries.BorderDashStyle = ChartDashStyle.Dash; // Dashed line
+
+        for (double x = -10; x <= 10; x += 0.1)
+        {
+            double y = b * x + c; // Simple linear for comparison
+            linearSeries.Points.AddXY(x, y);
+        }
+
+        // Add both series to chart
+        chart1.Series.Add(quadraticSeries);
+        chart1.Series.Add(linearSeries);
+
+        // Configure chart areas
         chart1.ChartAreas[0].AxisX.Title = "X";
         chart1.ChartAreas[0].AxisY.Title = "Y";
+        chart1.ChartAreas[0].AxisX.Minimum = -10;
+        chart1.ChartAreas[0].AxisX.Maximum = 10;
+        chart1.Legends[0].Enabled = true; // Show legend for series
         chart1.Invalidate(); // Refresh display
     }
     catch (Exception ex)
@@ -272,10 +293,5 @@ private void PlotQuadratic()
     }
 }
 
-// In your button click event (e.g., for a "Graph" button)
-private void buttonGraph_Click(object sender, EventArgs e)
-{
-    PlotQuadratic();
-}
     }
 }
