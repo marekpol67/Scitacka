@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -226,9 +226,56 @@ namespace Scitacka
                 MessageBox.Show(ex.Message);
 
             }
-            double exp = Math.Exp(a*b);
+            double exp = Math.Exp(a+b);
             textBox3Vystup.Text = exp.ToString();
 
         }
+        
+
+// In your Form1 class, add a method to plot the quadratic
+private void PlotQuadratic()
+{
+    try
+    {
+        double a = Convert.ToDouble(textBox1A.Text);
+        double b = Convert.ToDouble(textBox2B.Text);
+        double c = 0; // Default to 0 if no textBox3Vystup or empty
+        if (textBox3Vystup != null && !string.IsNullOrEmpty(textBox3Vystup.Text))
+        {
+            c = Convert.ToDouble(textBox3Vystup.Text);
+        }
+
+        // Clear previous series
+        chart1.Series.Clear();
+
+        // Create a new series
+        Series series = new Series("Quadratic");
+        series.ChartType = SeriesChartType.Line;
+        series.BorderWidth = 2;
+
+        // Generate points (e.g., x from -10 to 10, smaller step for smoother curve)
+        for (double x = -10; x <= 10; x += 0.1)
+        {
+            double y = a * x * x + b * x + c;
+            series.Points.AddXY(x, y);
+        }
+
+        // Add series to chart and refresh
+        chart1.Series.Add(series);
+        chart1.ChartAreas[0].AxisX.Title = "X";
+        chart1.ChartAreas[0].AxisY.Title = "Y";
+        chart1.Invalidate(); // Refresh display
+    }
+    catch (Exception ex)
+    {
+        MessageBox.Show("Error in plotting: " + ex.Message);
+    }
+}
+
+// In your button click event (e.g., for a "Graph" button)
+private void buttonGraph_Click(object sender, EventArgs e)
+{
+    PlotQuadratic();
+}
     }
 }

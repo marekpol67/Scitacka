@@ -218,7 +218,7 @@
             this.button3.Location = new System.Drawing.Point(95, 349);
             this.button3.Margin = new System.Windows.Forms.Padding(4);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(238, 47);
+            this.button3.Size = new System.Drawing.Size(267, 47);
             this.button3.TabIndex = 11;
             this.button3.Text = "exponenciala";
             this.button3.UseVisualStyleBackColor = true;
